@@ -1,0 +1,238 @@
+html {scroll-behavior: smooth;}
+body {font-family: 'Pretendard'; font-size: 1.6rem; line-height: 1.5; color: #444;}
+.clearfix:after {content: ''; display: block; clear: both;}
+.inner { max-width: calc(100% - 400px); margin: 0 auto; } /* 지정된 크기 */
+.inner_100 { max-width: 100%; margin: 0 auto;} /* 100% */
+section {padding: 25rem 0;}
+.project_mobile {display: none;}
+
+@keyframes ani_scale {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+
+/* container */
+#project {padding: 0;}
+#project .project_gnb {position: fixed; top: 33%;}
+#project .project_gnb .close {padding-bottom: 8rem;}
+#project .project_gnb .close a {width: 8rem; height: 8rem; display: block;}
+#project .project_gnb .close a:before, #project .project_gnb .close a:after {display: block; content:' '; height: 9rem; width: 0.3rem; background: #999; position: absolute; left: 3rem; top: 0;}
+#project .project_gnb .close a:before {transform: rotate(45deg);}
+#project .project_gnb .close a:after {transform: rotate(-45deg);}
+
+#project .project_gnb h2 {font-size: 5rem; padding-bottom: 4rem; font-family: 'Philosopher', sans-serif;}
+#project .project_gnb li {padding-bottom: 2rem;}
+#project .project_gnb li a {font-size: 2.5rem; font-weight: 300; color: #aaa; display: inline-block;}
+#project .project_gnb li a:before {content: ''; height: 0.4rem; display: block; position: absolute; left: -4rem; top: 50%; transition: width 0.5s; transform: translateY(-50%); background: #666;}
+#project .project_gnb li:hover a:before {width: 3rem;}
+#project .project_gnb li:hover a {transition: transform 0.5s; transform: translateX(5rem); color: #666;}
+
+
+#tempur .inner {display: flex; justify-content: flex-end; align-items: center;}
+#tempur .contents1 {padding-right: 4rem;}
+#tempur .contents1 h3 {font-size: 5rem; text-align: right; padding-bottom: 1rem;}
+#tempur .contents1 img {cursor: url('../images/guide_cursor.png') 40 40, auto;}
+#tempur .contents1 img:hover {opacity: 0.2; transition: opacity 0.5s;}
+#tempur .contents2 img {cursor: url('../images/web_cursor.png') 50 50, auto;}
+#tempur .contents2 img:hover {opacity: 0.2; transition: opacity 0.5s;}
+#tempur .contents2 dl {margin-top: 3rem;}
+#tempur .contents2 dl dt {font-size: 2.5rem; font-weight: 600; padding-bottom: 0.5rem;}
+#tempur .contents2 dl dd {font-size: 2.5rem; font-weight: 200;}
+
+#nintendo .inner {display: flex; justify-content: flex-end; align-items: center;}
+#nintendo .contents1 {padding-right: 4rem;}
+#nintendo .contents1 h3 {font-size: 5rem; text-align: right; padding-bottom: 2rem;}
+#nintendo .contents1 img {cursor: url('../images/web_cursor.png') 40 40, auto;}
+#nintendo .contents1 img:hover {opacity: 0.2; transition: opacity 0.5s;}
+#nintendo .contents2 img {cursor: url('../images/guide_cursor.png') 50 50, auto;}
+#nintendo .contents2 img:hover {opacity: 0.2; transition: opacity 0.5s;}
+#nintendo .contents2 dl {margin-top: 3rem;}
+#nintendo .contents2 dl dt {font-size: 2.5rem; font-weight: 600; padding-bottom: 0.5rem;}
+#nintendo .contents2 dl dd {font-size: 2.5rem; font-weight: 200;}
+
+#icerm .inner {display: flex; flex-direction: column; align-items: flex-end;}
+#icerm .contents1 {padding-bottom: 3rem; padding-right: 8rem;}
+#icerm .contents1 h3 {font-size: 5rem; text-align: left;}
+#icerm .contents1 h3 span {font-size: 2.5rem; font-weight: 600; padding-left: 2rem;}
+#icerm .contents1 p {font-size: 2.5rem; font-weight: 200; padding-top: 0.5rem;}
+#icerm .contents2 a:first-of-type {cursor: url('../images/guide_cursor.png') 50 50, auto;}
+#icerm .contents2 img:first-of-type:hover {opacity: 0.2; transition: opacity 0.5s;}
+#icerm .contents2 a:nth-of-type(2) {cursor: url('../images/guide_cursor.png') 50 50, auto;}
+#icerm .contents2 img:nth-of-type(2):hover {opacity: 0.2; transition: opacity 0.5s;}
+#icerm .contents2 img {padding-left: 2rem;}
+
+#nute .inner {display: flex; flex-direction: column; align-items: flex-end;}
+#nute .contents1 {padding-bottom: 3rem; padding-right: 8rem;}
+#nute .contents1 h3 {font-size: 5rem; text-align: left;}
+#nute .contents1 h3 span {font-size: 2.5rem; font-weight: 600; padding-left: 2rem;}
+#nute .contents1 p {font-size: 2.5rem; font-weight: 200; padding-top: 0.5rem;}
+#nute .contents2 a:first-of-type {cursor: url('../images/web_cursor.png') 40 40, auto;}
+#nute .contents2 img:first-of-type:hover {opacity: 0.2; transition: opacity 0.5s;}
+#nute .contents2 a:nth-of-type(2) {cursor: url('../images/page_cursor.png') 50 50, auto;}
+#nute .contents2 img:nth-of-type(2):hover {opacity: 0.2; transition: opacity 0.5s;}
+#nute .contents2 img {padding-left: 2rem;}
+
+/* ==========================================
+   Project Sub Page Mobile (768px 이하)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    /* 1. 전체 화면 방어 및 박스 모델 통일 */
+    *, *:before, *:after {
+        box-sizing: border-box !important;
+    }
+    html, body, #wrap {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    .inner {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 2rem !important; /* 양옆 안전 여백 */
+        margin: 0 auto !important;
+    }
+    section {
+        padding: 3rem 0 !important; /* PC의 25rem 여백 축소 */
+    }
+    .project_pc {
+        display: none;
+    }
+    .project_mobile{
+        display: block;
+    }
+
+    /* 2. 상단 고정 네비게이션(PROJECT GNB) 모바일 최적화 */
+    #project .project_gnb {
+        position: relative !important; /* fixed 해제하여 상단에 자연스럽게 배치 */
+        top: 0 !important;
+        width: 100% !important;
+        padding-top: 2rem;
+    }
+    #project .project_gnb .close {
+        padding-bottom: 3rem;
+    }
+    #project .project_gnb .close a {
+        width: 5rem;
+        height: 5rem;
+    }
+    #project .project_gnb .close a:before, 
+    #project .project_gnb .close a:after {
+        height: 5rem; /* 닫기 x 버튼 크기 축소 */
+        left: 2rem;
+    }
+    #project .project_gnb h2 {
+        font-size: 3.5rem;
+        padding-bottom: 2rem;
+    }
+    #project .project_gnb ul {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    #project .project_gnb li {
+        padding-bottom: 0;
+    }
+    #project .project_gnb li a {
+        font-size: 1.8rem;
+        color: #666; /* 모바일에서는 가독성을 위해 상시 짙은 색 유지 */
+    }
+    /* 모바일에서는 hover 효과가 모호하므로 복잡한 좌우 이동/선 나오는 모션 제거 */
+    #project .project_gnb li a:before {
+        display: none !important;
+    }
+    #project .project_gnb li:hover a {
+        transform: none !important;
+    }
+
+    section .contents2 ul {display: flex; margin-top: 1.2rem;}
+    section .contents2 ul li {margin-right: 10px;}
+    section .contents2 ul li a {padding: 0.4rem 0.8rem; background-color: #888; color: #fff; border-radius: 0.4rem;}
+    section .contents2 ul li a:active {background-color: #444;}
+
+    /* 3. 이미지 무조건 100% 비율 방어 (화면 탈출 방지) */
+    #container img {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* 4. TEMPUR & NINTENDO 영역 교정 */
+    #tempur .inner,
+    #nintendo .inner {
+        flex-direction: column !important; /* 세로 배치 */
+        align-items: flex-start !important;
+    }
+    #tempur .contents1,
+    #nintendo .contents1 {
+        padding-right: 0 !important;
+        width: 100%;
+    }
+    #tempur .contents1 h3,
+    #nintendo .contents1 h3 {
+        font-size: 3rem;
+        text-align: left; /* 좌측 정렬로 통일 */
+        padding-bottom: 1.5rem;
+    }
+    #tempur .contents2,
+    #nintendo .contents2 {
+        width: 100%;
+    }
+    #tempur .contents2 dl,
+    #nintendo .contents2 dl {
+        margin-top: 2rem;
+    }
+    #tempur .contents2 dl dt,
+    #nintendo .contents2 dl dt {
+        font-size: 1.8rem;
+    }
+    #tempur .contents2 dl dd,
+    #nintendo .contents2 dl dd {
+        font-size: 1.6rem;
+    }
+
+    /* 5. ICERM & NUTE 영역 교정 (앱 디자인) */
+    #icerm .inner,
+    #nute .inner {
+        align-items: flex-start !important; /* 우측 정렬 해제 */
+    }
+    #icerm .contents1,
+    #nute .contents1 {
+        padding-right: 0 !important;
+        padding-bottom: 2rem;
+        width: 100%;
+    }
+    #icerm .contents1 h3,
+    #nute .contents1 h3 {
+        font-size: 3rem;
+        display: flex;
+        flex-direction: column; /* 제목과 태그를 위아래로 */
+        gap: 0.5rem;
+    }
+    #icerm .contents1 h3 span,
+    #nute .contents1 h3 span {
+        font-size: 1.6rem;
+        padding-left: 0;
+    }
+    #icerm .contents1 p,
+    #nute .contents1 p {
+        font-size: 1.6rem;
+        padding-top: 1rem;
+        line-height: 1.6;
+    }
+    #icerm .contents2,
+    #nute .contents2 {
+        width: 100%;
+        display: flex;
+        flex-direction: column; /* 가로로 붙어있던 두 이미지를 세로로 */
+        gap: 2rem;
+    }
+}

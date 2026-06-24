@@ -1,0 +1,133 @@
+body {font-family: 'Pretendard'; font-size: 1.6rem; line-height: 1.5; color: #444;}
+.clearfix:after {content: ''; display: block; clear: both;}
+.inner { max-width: calc(100% - 600px); margin: 0 auto;} /* 지정된 크기 */
+.inner_100 { max-width: 100%; margin: 0 auto;} /* 100% */
+section {padding-bottom: 200px;}
+
+
+/* container */
+#graphics .inner {display: flex; align-items: center; flex-direction: column; padding-top: 15rem; position: relative;}
+#graphics .close a {width: 8rem; height: 8rem; display: block; position: absolute; left: 13%; top: 20%;}
+#graphics .close a:before, #graphics .close a:after {display: block; content:' '; height: 6rem; width: 0.2rem; background: #999; position: absolute; left: 0; top: 0;}
+#graphics .close a:before {transform: rotate(45deg);}
+#graphics .close a:after {transform: rotate(-45deg);}
+#graphics h2 {font-size: 5rem; font-family: 'Philosopher', sans-serif;}
+
+#graphics .graphics_list {margin-top: 7rem; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 236px; grid-gap: 2rem;}
+#graphics .graphics_list li a {display: block; position: relative;}
+#graphics .graphics_list li a span {position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 700; letter-spacing: 0.5rem; opacity: 0; text-align: center;}
+#graphics .graphics_list li:hover a span {opacity: 1; transition: opacity 0.5s;}
+#graphics .graphics_list li .img_row {grid-row: 1 / -1;}
+#graphics .graphics_list li img {display: block; width: 236px;}
+#graphics .graphics_list li:hover img {opacity: 0.3; transition: opacity 0.5s;}
+
+
+#graphics {position: relative;}
+#graphics .list_view {position: absolute; left: 50%; top: 10%; width: 800px; transform: translateX(-50%); height: 80%; overflow: scroll; overflow-x: hidden; z-index: 99999;}
+#graphics .list_view img {width: 100%;}
+
+#graphics .list_bg {background: rgba(0,0,0,0.8); display: block; content: ''; position: absolute; width: 100%; height: 100%; left: 0; top: 0; z-index: 9999;}
+#graphics .list_bg .close:before, .list_bg .close:after {display: block; content:' '; height: 5rem; width: 0.2rem; background: #999; position: absolute; left: 0; top: 0;}
+#graphics .list_bg .close {left: 25%; top: 10%; position: absolute; cursor: pointer;}
+#graphics .list_bg .close:before {transform: rotate(45deg);}
+#graphics .list_bg .close:after {transform: rotate(-45deg);}
+
+/* ==========================================
+   Graphics Sub Page Mobile (768px 이하)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    /* 1. 전체 구조 리셋 및 가로 스크롤 방어 */
+    *, *:before, *:after {
+        box-sizing: border-box !important;
+    }
+    html, body, #wrap {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    .inner {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 2rem !important;
+        margin: 0 auto !important;
+    }
+    section {
+        padding-bottom: 8rem !important;
+    }
+    .graphics_pc {
+        display: none;
+    }
+
+    /* 2. 상단 헤더 및 닫기 버튼 레이아웃 */
+    #graphics h2 {
+        font-size: 3.5rem; /* 타이틀 축소 */
+        padding: 2rem 0;
+    }
+    #graphics .close a {
+        width: 5rem;
+        height: 5rem;
+        left: 4rem; /* 왼쪽 구석으로 정렬 */
+        top: 8rem;
+    }
+    #graphics .close a:before, 
+    #graphics .close a:after {
+        height: 4rem; /* X 버튼 크기 축소 */
+    }
+
+    /* 3. 그래픽 리스트 (4열 ➡️ 2열 바둑판 구조로 변경) */
+    #graphics .graphics_list {
+        margin-top: 4rem;
+        grid-template-columns: repeat(2, 1fr) !important; /* 모바일 맞춤 2열 배치 ⭐️ */
+        grid-auto-rows: auto; /* 고정 높이(236px) 해제하여 이미지 비율대로 나오게 */
+        grid-gap: 1.5rem; /* 간격 살짝 좁힘 */
+        width: 100%;
+    }
+
+    #graphics .graphics_list li {
+        width: 100% !important;
+    }
+
+    #graphics .graphics_list li img {
+        width: 100% !important; /* 고정 236px 해제하고 칸에 맞춤 */
+        height: auto !important;
+        aspect-ratio: 1 / 1; /* 정사각형 비율 유지 (원치 않으면 삭제 가능) */
+        object-fit: cover;
+    }
+
+    /* 모바일은 터치 환경이므로 마우스 오버 글자 숨김 효과 대신 흐리게 상시 노출 또는 조정 */
+    #graphics .graphics_list li a span {
+        font-size: 1.4rem;
+        letter-spacing: 0.2rem;
+        opacity: 1; /* 글자가 상시 보이게 처리 (선택사항, 지우면 터치 시에만 보임) */
+        color: #fff;
+        background: rgba(0, 0, 0, 0.4); /* 이미지 위 글자 가독성을 위해 배경 추가 */
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #graphics .graphics_list li:hover img {
+        opacity: 1; /* 모바일 호버 효과 무력화 */
+    }
+
+    /* 4. 🔥 최중요: 팝업 뷰어 (.list_view) 모바일 최적화 */
+    #graphics .list_view {
+        width: 90% !important; /* 화면 가로의 90% 차지하도록 지정 */
+        height: 70% !important;
+        top: 15% !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* 팝업 창을 닫는 배경 쪽 X 버튼 위치 조정 */
+    #graphics .list_bg .close {
+        left: 5% !important; /* 모바일 화면 좌측 상단으로 대피 */
+        top: 5% !important;
+    }
+    #graphics .list_bg .close:before, 
+    #graphics .list_bg .close:after {
+        height: 4rem;
+        background: #fff; /* 어두운 배경에서 잘 보이게 흰색으로 변경 */
+    }
+}

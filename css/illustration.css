@@ -1,0 +1,143 @@
+body {font-family: 'Pretendard'; font-size: 1.6rem; line-height: 1.5; color: #444;}
+.clearfix:after {content: ''; display: block; clear: both;}
+.inner { max-width: calc(100% - 600px); margin: 0 auto; } /* 지정된 크기 */
+.inner_100 { max-width: 100%; margin: 0 auto;} /* 100% */
+section {padding-bottom: 200px;}
+
+
+/* container */
+#illustration .inner {display: flex; align-items: center; flex-direction: column; padding-top: 15rem; position: relative;}
+#illustration .close a {width: 8rem; height: 8rem; display: block; position: absolute; left: 13%; top: 20%;}
+#illustration .close a:before, #illustration .close a:after {display: block; content:' '; height: 6rem; width: 0.2rem; background: #999; position: absolute; left: 0rem; top: 0;}
+#illustration .close a:before {transform: rotate(45deg);}
+#illustration .close a:after {transform: rotate(-45deg);}
+#illustration h2 {font-size: 5rem; font-family: 'Philosopher', sans-serif;}
+
+#illustration .illustration_list {margin-top: 7rem; display: grid; grid-template-columns: repeat(1, 1fr); grid-auto-rows: 497px; grid-gap: 2rem;}
+#illustration .illustration_list li a {display: block; position: relative;}
+#illustration .illustration_list li a span {position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 700; letter-spacing: 0.5rem; opacity: 0; text-align: center;}
+#illustration .illustration_list li:hover a span {opacity: 1; transition: opacity 0.5s;}
+#illustration .illustration_list li img {display: block; width: 1004px;}
+#illustration .illustration_list li:hover img {opacity: 0.3; transition: opacity 0.5s;}
+
+#illustration {position: relative;}
+#illustration .list_view {position: absolute; left: 50%; top: 10%; width: 800px; transform: translateX(-50%); height: 80%; overflow: scroll; overflow-x: hidden; z-index: 99999;}
+#illustration .list_view img {width: 100%;}
+
+#illustration .list_bg {background: rgba(0,0,0,0.8); display: block; content: ''; position: absolute; width: 100%; height: 100%; left: 0; top: 0; z-index: 9999;}
+#illustration .list_bg .close:before, .list_bg .close:after {display: block; content:' '; height: 5rem; width: 0.2rem; background: #999; position: absolute; left: 0; top: 0;}
+#illustration .list_bg .close {left: 25%; top: 10%; position: absolute; cursor: pointer;}
+#illustration .list_bg .close:before {transform: rotate(45deg);}
+#illustration .list_bg .close:after {transform: rotate(-45deg);}
+
+/* ==========================================
+   Illustration Sub Page Mobile (768px 이하)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    /* 1. 전체 구조 리셋 및 가로 스크롤 완벽 차단 */
+    *, *:before, *:after {
+        box-sizing: border-box !important;
+    }
+    html, body, #wrap {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    .inner {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 2rem !important; /* 양옆 안전 여백 */
+        margin: 0 auto !important;
+    }
+    section {
+        padding-bottom: 8rem !important;
+    }
+
+    /* 2. 상단 타이틀 및 닫기 버튼 레이아웃 조정 */
+    #illustration .inner {
+        padding-top: 10rem;
+    }
+    #illustration h2 {
+        font-size: 3.5rem; /* 타이틀 크기 축소 */
+        padding: 4rem 0 2rem;
+    }
+    #illustration .close a {
+        width: 5rem;
+        height: 5rem;
+        left: 4rem; /* 화면 좌측 구석으로 배치 */
+        top: 10rem;
+    }
+    #illustration .close a:before, 
+    #illustration .close a:after {
+        height: 4rem; /* X 버튼 크기 축소 */
+    }
+
+    /* 3. 일러스트 리스트 (대형 고정 크기 리셋) */
+    #illustration .illustration_list {
+        margin-top: 4rem;
+        grid-template-columns: 1fr !important; /* 1열 구조 유지 */
+        grid-auto-rows: auto !important; /* 고정 높이 497px 해제하여 이미지 비율대로 나오게 💥 */
+        grid-gap: 2rem;
+        width: 100%;
+    }
+
+    #illustration .illustration_list li {
+        width: 100% !important;
+    }
+
+    #illustration .illustration_list li img {
+        width: 100% !important; /* 고정 1004px 완벽 해제 및 화면 맞춤 💥 */
+        height: auto !important;
+        object-fit: contain;
+    }
+
+    /* 모바일 터치 환경에 맞춰 텍스트 가독성 확보 */
+    #illustration .illustration_list li a span {
+        font-size: 1.4rem;
+        letter-spacing: 0.2rem;
+        opacity: 1; /* 글자 상시 노출 반사 처리 (선택 사항) */
+        color: #fff;
+        background: rgba(0, 0, 0, 0.4); /* 글자 배경판 깔아주기 */
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #illustration .illustration_list li:hover img {
+        opacity: 1; /* 모바일 호버 무력화 */
+    }
+
+    /* 4. 팝업 뷰어 (.list_view) 모바일 반응형 변환 */
+    #illustration .list_view {
+        width: 90%; /* 고정 800px 해제 ➡️ 화면 폭의 90% */
+        height: 140%;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    #illustration .list_view img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    #illustration .list_bg{
+        min-height: 100vh;
+        height: 100vh;
+    }
+
+    /* 팝업 어두운 배경의 X 버튼 위치 조정 */
+    #illustration .list_bg .close {
+        left: 10%;
+        top: 5%;
+    }
+    #illustration .list_bg .close:before, 
+    #illustration .list_bg .close:after {
+        height: 4rem;
+        background: #fff; /* 어두운 배경 대비 잘 보이도록 흰색 변경 */
+    }
+    #wrap {
+        min-height: 100vh;
+        height: 100vh;
+    }
+}

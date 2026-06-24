@@ -1,0 +1,297 @@
+body {font-family: 'Pretendard'; font-size: 1.6rem; line-height: 1.5; color: #444;}
+.clearfix:after {content: ''; display: block; clear: both;}
+.inner { max-width: calc(100% - 40rem); margin: 0 auto; } /* 지정된 크기 */
+.inner_100 { max-width: 100%; margin: 0 auto;} /* 100% */
+section {padding: 20rem 0;}
+.mobile {display: none;}
+
+@keyframes cursor {
+  from { border-right: 2px solid #222; }
+  to { border-right: 2px solid #aaa; }
+}
+
+@keyframes ani_scale {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+
+/* header */
+#header .inner {display: flex; flex-direction: column;} 
+#header .header_txt {display: flex; justify-content: space-between; margin-top: 8rem;}
+#header .header_txt h1 {font-size: 3rem; line-height: 3.6rem;}
+#header .about_me h2 {font-weight: 300; font-size: 4rem; line-height: 3.5rem; padding-bottom: 2rem;}
+#header .about_me h2 .txt_change:after {content: ''; margin-left: .6rem; border-right: 2px solid #aaa; animation: cursor .9s infinite steps(2);}
+#header .about_me h2 .name {font-weight: 600;}
+#header .about_me p {font-size: 2rem; padding-top: 1rem;}
+
+#header .gnb {margin: 12rem 0;}
+#header .gnb > li {display: flex; flex-direction: column; border-top: 1px solid #ddd;}
+#header .gnb > li:hover {background: #eee;}
+#header .gnb > li:hover a {font-family: 'Abril Fatface', cursive;}
+#header .gnb > li:last-of-type {border-bottom: 1px solid #ddd;}
+#header .gnb > li a {display: flex; justify-content: space-between; align-items: center; font-size: 4rem; font-weight: 200; letter-spacing: 0.2rem; padding: 4rem 20rem;}
+
+#header .gnb > li a > .gnb_img li {float: left; width: 10rem; margin-left: 3rem;}
+#header .gnb > li a > .gnb_img li img {display: flex; align-items: center; opacity: 0;}
+#header .gnb > li a:hover > .gnb_img li:first-of-type img {animation: ani_scale 0.7s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+#header .gnb > li a:hover > .gnb_img li:nth-of-type(2) img {animation: ani_scale 0.6s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+#header .gnb > li a:hover > .gnb_img li:nth-of-type(3) img {animation: ani_scale 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+#header .gnb > li a:hover > .gnb_img li:nth-of-type(4) img {animation: ani_scale 0.4s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+#header .gnb > li a:hover > .gnb_img li:nth-of-type(5) img {animation: ani_scale 0.3s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+#header .gnb > li a:hover > .gnb_img li:nth-of-type(6) img {animation: ani_scale 0.2s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;}
+
+
+
+
+/* container */
+#about .inner {display: flex; flex-direction: column; align-items: center; justify-content: center;}
+
+#about .contents {display: flex; padding-left: 10rem; margin-bottom: 4rem;}
+#about .contents .about_img {padding-right: 6rem;}
+
+#about .contents .about_txt {display: flex; flex-direction: column; justify-content: center;}
+#about .contents .about_txt p {padding-bottom: 5rem; font-size: 2.5rem; font-weight: 200;}
+#about .contents .about_txt p span {font-size: 3rem; font-weight: 600;}
+#about .contents .about_txt ul li {font-size: 2.5rem; font-weight: 200; padding-bottom: 1.5rem;}
+#about .contents .about_txt ul li a {border-bottom: 1px solid #666;}
+#about .contents .about_txt ul li span {display: inline-block; font-size: 2.5rem; font-weight: 400; width: 15rem; text-align: left;}
+
+
+
+
+
+
+
+
+#resume {display: flex; align-items: center; padding-top: 8rem;}
+#resume .skills {width: 38rem; margin-right: 10rem;}
+#resume .skills li:not(:last-of-type) {margin-bottom: 30px;}
+#resume .skills li .detail { width: 100%; display: flex; justify-content: space-between; margin-bottom: 10px;}
+#resume .skills li .detail span {font-size: 2rem; font-weight: 500;}
+#resume .skills li .bar {position: relative; background: #eee; border-radius: 20px;}
+#resume .skills li .bar div {position: relative; width: 0; height: 1rem; border-radius: 10px; background-color: #444;}
+
+#resume.active .html_bar {animation: html-fill 2s forwards;}
+@keyframes html-fill { 
+  100% { width: 90%;}
+}
+
+#resume.active .css_bar {animation: css-fill 2s forwards;}
+@keyframes css-fill { 
+  100% { width: 85%;}
+}
+
+#resume.active .jq_bar {animation: jq-fill 2s forwards;}
+@keyframes jq-fill { 
+  100% { width: 70%;}
+}
+
+#resume.active .figma_bar {animation: figma-fill 2s forwards;}
+@keyframes figma-fill { 
+  100% { width: 90%;}
+}
+
+#resume.active .ps_bar {animation: ps-fill 2s forwards;}
+@keyframes ps-fill { 
+  100% { width: 90%;}
+}
+
+#resume.active .il_bar {animation: il-fill 2s forwards;}
+@keyframes il-fill { 
+  100% { width: 70%;}
+}
+
+
+#resume .inner {max-width: calc(100% - 50rem); display: flex; justify-content: space-between; align-items: center;}
+#resume .resume_txt li {display: flex; padding-bottom: 6rem; border-left: 2px solid #ddd; padding-left: 4rem;}
+#resume .resume_txt li:last-of-type {padding-bottom: 0;}
+#resume .resume_txt li dl {width: 20rem;}
+#resume .resume_txt li dl dt {font-size: 2.5rem; font-weight: 400;}
+#resume .resume_txt li dl dd {font-size: 2rem; font-weight: 200;}
+#resume .resume_txt li p {font-weight: 200;}
+
+#resume .certification {width: 87rem;}
+#resume .certification li {float: left; margin-left: 2rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center;}
+#resume .certification li:last-of-type {padding-bottom: 0;}
+#resume .certification li a {width: 27rem; height: 20rem; display: block; width: 100%; height: 100%; position: relative;}
+#resume .certification li:hover a img {opacity: 0.3; transition: opacity 0.5s;}
+#resume .certification li a span {position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; display: block; font-weight: 700; letter-spacing: 0.5rem; opacity: 0;}
+#resume .certification li:hover a span {opacity: 1; transition: opacity 0.5s;}
+
+.mobile_br {display: none;}
+.gotop {background: #000; color: #fff; position: fixed; right: 10rem; bottom: 10rem; padding: 3rem; cursor: pointer; z-index: 999;}
+
+
+/* ==========================================
+   Mobile Responsive (768px 이하)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    *, *:before, *:after {
+        box-sizing: border-box;
+    }
+    /* 1. 기본 레이아웃 및 여백 조정 */
+    body {
+        max-width: 100%;
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        font-size: 1.4rem; /* 모바일 기준 폰트 살짝 축소 */
+    }
+    .inner {
+        max-width: 100%;
+        width: 100%;
+        padding: 0 2rem; /* 양옆에 20px 정도의 여백만 남김 */
+    }
+
+    /* 2. Header 영역 */
+    #header .header_txt {
+        flex-direction: column; /* 세로 배치 */
+        margin-top: 4rem;
+        gap: 2rem;
+    }
+    #header .header_txt h1 {
+        font-size: 2rem;
+        line-height: 3rem;
+        line-height: 1.2;
+    }
+    #header .about_me h2 {
+        font-size: 2.4rem;
+        line-height: 3.2rem;
+        padding-bottom: 0.4rem;
+    }
+    #header .about_me h2 .txt_change:after {
+        display: inline-block; /* 높이(height)를 인식할 수 있도록 변경 */
+        height: 3rem;          /* 원하시는 커서 선의 길이를 직접 지정 */
+        vertical-align: middle; /* 글자 정렬 기준을 가운데로 맞춤 */}
+    
+    #header .about_me p {
+        font-size: 1.4rem;
+    }
+
+    /* 네비게이션(GNB) 모바일 최적화 */
+    #header .gnb {
+        margin-top: 4rem;
+        margin-bottom: 0;
+    }
+    #header .gnb > li a {
+        font-size: 2.4rem;
+        padding: 2.5rem 2rem;
+        flex-direction: column; /* 글자와 썸네일을 세로로 */
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    #header .gnb > li a > .gnb_img {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    #header .gnb > li a > .gnb_img li {
+        float: none;
+        width: 5rem; /* 모바일 썸네일 크기 축소 */
+        margin-left: 0;
+    }
+        #header .gnb > li a > .gnb_img li img {
+        opacity: 1; /* 상시 노출 (PC의 opacity: 0을 덮어씀) */
+        animation: none !important; /* PC 버전의 등장 애니메이션 제거 */
+        float: none;
+        width: 5rem; /* 모바일 썸네일 크기 축소 */
+        margin-left: 0;
+    }
+
+    /* 3. Main Container (About 영역) */
+    #about {
+        padding: 4rem 0;
+    }
+    #about .inner {
+        text-align: center;
+    }
+    #about .inner .about_img{
+        display: flex;
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center;
+        padding: 0;
+    }
+    #about .inner .about_img img {
+        width: 180px; 
+    }
+    #about .contents {
+        padding-left: 0;
+        margin-top: 4rem;
+        width: 100%;
+        flex-direction: column;
+    }
+    .pc {
+        display: none;
+    }
+    .mobile{
+        display: block;
+    }
+    .mobile img {
+        width: 340px;
+    }
+    #about .contents .about_txt p {font-size: 2rem; font-weight: 200; padding: 2rem 0;}
+    #about .contents .about_txt p span {font-size: 2rem; font-weight: 600;}
+    #about .contents .about_txt ul {text-align: left;}
+    #about .contents .about_txt ul li {font-size: 1.6rem; font-weight: 200; padding-bottom: 0.8rem;}
+    #about .contents .about_txt ul li span {display: inline-block; font-size: 1.6rem; font-weight: 400; text-align: left; width: 8rem;}
+
+
+    /* 4. Resume & Skills 영역 */
+    #resume {
+        padding-top: 4rem;
+    }
+    #resume .inner {
+        max-width: 100%;
+        flex-direction: column; /* 세로 배치 */
+        gap: 5rem;
+    }
+    #resume .skills {
+        width: 100%; /* 스킬 바가 가득 차도록 */
+        margin-right: 0;
+    }
+    #resume .skills li .detail span {
+        font-size: 1.6rem;
+    }
+
+    /* 자격증(Certification) 영역 그리드 조정 */
+    #resume .certification {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 모바일에서는 2열 배치 */
+        gap: 1.5rem;
+    }
+    #resume .certification li {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+    #resume .certification li a {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 27 / 20; /* PC 비율 유지 */
+    }
+    #resume .certification li a img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* 5.기타 요소 */
+    .gotop {
+        right: 2rem;
+        bottom: 2rem;
+        padding: 1.5rem;
+        font-size: 1.2rem;
+    }
+
+    .mobile_br {
+      display: block;
+    }
+}
